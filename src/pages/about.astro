@@ -1,0 +1,23 @@
+---
+const target = '/team/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting to Team | UCLA Dragon Boat</title>
+    <link rel="canonical" href="https://ucladb.github.io/team/" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <script is:inline>
+      window.location.replace('/team/');
+    </script>
+  </head>
+  <body>
+    <main>
+      <p>
+        This page has moved to <a href={target}>UCLA Dragon Boat Team</a>.
+      </p>
+    </main>
+  </body>
+</html>

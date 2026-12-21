@@ -1,0 +1,23 @@
+---
+const target = '/recruitment/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting to Recruitment | UCLA Dragon Boat</title>
+    <link rel="canonical" href="https://ucladb.github.io/recruitment/" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <script is:inline>
+      window.location.replace('/recruitment/');
+    </script>
+  </head>
+  <body>
+    <main>
+      <p>
+        This page has moved to <a href={target}>UCLA Dragon Boat Recruitment</a>.
+      </p>
+    </main>
+  </body>
+</html>

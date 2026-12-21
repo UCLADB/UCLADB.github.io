@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import YouTubeFacade from '@/components/YouTubeFacade.astro';
+import { getRecruitmentContent, getSiteContent } from '@/lib/content';
+import { getAssetImage } from '@/lib/media';
+
+const site = getSiteContent();
+const recruitment = getRecruitmentContent();
+
+const heroImage = getAssetImage(recruitment.heroImage);
+const scheduleImage = recruitment.scheduleImage
+  ? getAssetImage(recruitment.scheduleImage)
+  : undefined;
+const instagram = site.socials.find((s) => s.platform === 'instagram');
+const primaryEmail = site.contactEmails[0];
+const isOpen = recruitment.status === 'open';
+---
+
+<BaseLayout
+  title="Recruitment"
+  description="Join UCLA Dragon Boat during Fall Quarter tryouts—no paddling or swimming experience required."
+>
+  <!-- Hero -->
+  <section class="on-dark relative isolate overflow-hidden bg-brand-deeper text-white">
+    <Image
+      src={heroImage}
+      alt=""
+      width={1920}
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 size-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-deeper/55 via-brand-dark/50 to-brand-deeper/80"
+    />
+
+    <div class="hero-enter mx-auto max-w-3xl px-4 py-22 text-center sm:px-6 lg:px-8">
+      <h1 class="font-display text-4xl font-semibold text-white sm:text-5xl">
+        {isOpen ? recruitment.cycleLabel : `Try out in ${recruitment.nextCycleLabel}`}
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base text-white/90 sm:text-lg">
+        {isOpen
+          ? 'Open to all UCLA students—no paddling or swimming experience needed.'
+          : recruitment.closedMessage}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        {isOpen && recruitment.interestFormUrl && (
+          <a
+            href={recruitment.interestFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 py-3 text-base font-semibold text-accent-ink shadow-sm transition-colors duration-200 hover:brightness-95"
+          >
+            {recruitment.interestFormLabel}
+          </a>
+        )}
+        {!isOpen && instagram && (
+          <a
+            href={instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 py-3 text-base font-semibold text-accent-ink shadow-sm transition-colors duration-200 hover:brightness-95"
+          >
+            Follow @ucladb on Instagram
+          </a>
+        )}
+        <a
+          href="/faq/"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/80 bg-white/12 px-6 py-3 text-base font-semibold text-white backdrop-blur-xs transition-colors duration-200 hover:bg-white hover:text-brand-dark"
+        >
+          Check the FAQ
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule & Overview -->
+  <section class="py-16 sm:py-20" data-reveal>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div
+        class:list={[
+          'grid items-start gap-12',
+          isOpen && scheduleImage ? 'lg:grid-cols-2' : 'mx-auto max-w-3xl',
+        ]}
+      >
+        {isOpen && scheduleImage && (
+          <div class="space-y-4">
+            <h2 class="font-display text-3xl font-semibold text-brand-dark sm:text-4xl">
+              {recruitment.scheduleHeading}
+            </h2>
+            <div class="overflow-hidden rounded-2xl shadow-md">
+              <Image
+                src={scheduleImage}
+                alt={recruitment.scheduleImageAlt ?? `${recruitment.cycleLabel} tryout schedule`}
+                width={960}
+                format="webp"
+                quality={85}
+                loading="lazy"
+                class="h-auto w-full"
+              />
+            </div>
+          </div>
+        )}
+
+        <div class="space-y-5">
+          <h2 class="font-display text-3xl font-semibold text-brand-dark sm:text-4xl">
+            What it&rsquo;s like
+          </h2>
+          {recruitment.paragraphs.map((para) => (
+            <p class="text-base leading-relaxed text-ink-muted sm:text-[1.05rem]">
+              {para}
+            </p>
+          ))}
+          <p class="border-t border-border pt-5 text-base text-ink">
+            Have questions? Check our{' '}
+            <a href="/faq/" class="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark">
+              FAQ
+            </a>
+            {instagram && (
+              <>
+                , DM us on{' '}
+                <a
+                  href={instagram.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+                >
+                  Instagram
+                </a>
+              </>
+            )}
+            {primaryEmail && (
+              <>
+                , or email{' '}
+                <a
+                  href={`mailto:${primaryEmail}`}
+                  class="font-semibold text-brand underline underline-offset-4 hover:text-brand-dark"
+                >
+                  {primaryEmail}
+                </a>
+              </>
+            )}
+            .
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional Video Section -->
+  {recruitment.videoId && (
+    <section class="border-t border-border bg-surface-muted py-16 sm:py-20" data-reveal>
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        {recruitment.videoHeading && (
+          <h2 class="font-display text-3xl font-semibold text-brand-dark sm:text-4xl">
+            {recruitment.videoHeading}
+          </h2>
+        )}
+        <div class="mt-8">
+          <YouTubeFacade
+            videoId={recruitment.videoId}
+            title={recruitment.videoTitle ?? 'UCLA Dragon Boat Recruitment Video'}
+            posterImage={heroImage}
+          />
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

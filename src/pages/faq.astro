@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getFaqContent } from '@/lib/content';
+import { getAssetImage } from '@/lib/media';
+
+const faq = getFaqContent();
+const heroImage = getAssetImage(faq.heroImage);
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Frequently asked questions about UCLA Dragon Boat tryouts, practices, equipment, racing, and dues."
+>
+  <!-- Hero -->
+  <section class="on-dark relative isolate overflow-hidden bg-brand-deeper text-white">
+    <Image
+      src={heroImage}
+      alt=""
+      width={1920}
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-20 size-full object-cover object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-deeper/55 via-brand-dark/50 to-brand-deeper/78"
+    />
+
+    <div class="hero-enter mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8">
+      <h1 class="font-display text-4xl font-semibold text-white sm:text-5xl">
+        {faq.heading}
+      </h1>
+      {faq.intro && (
+        <p class="mx-auto mt-3 max-w-xl text-base text-white/90 sm:text-lg">
+          {faq.intro}
+        </p>
+      )}
+    </div>
+  </section>
+
+  <!-- Q&A List -->
+  <section class="py-14 sm:py-20" data-reveal>
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="divide-y divide-border">
+        {faq.items.map((item) => (
+          <article class="py-7 first:pt-0 last:pb-0">
+            <h2 class="font-display text-xl font-semibold text-brand-dark sm:text-2xl">
+              {item.question}
+            </h2>
+            <p class="mt-2.5 text-base leading-relaxed text-ink-muted">
+              {item.answer}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">
+        <div>
+          <p class="font-display text-xl font-semibold text-brand-dark">
+            Still have a question?
+          </p>
+          <p class="mt-0.5 text-sm text-ink-muted">
+            Reach out on Instagram or email us anytime.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href="/recruitment/"
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-brand-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand"
+          >
+            Recruitment
+          </a>
+          <a
+            href="/team/"
+            class="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-dark/30 bg-surface-card px-5 py-2.5 text-sm font-semibold text-brand-dark transition-colors duration-200 hover:border-brand hover:text-brand"
+          >
+            Meet the team
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

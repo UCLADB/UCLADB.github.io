@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" description="The page you requested could not be found on UCLA Dragon Boat.">
+  <section class="py-24 sm:py-32">
+    <div class="hero-enter mx-auto max-w-xl px-4 text-center sm:px-6 lg:px-8">
+      <h1 class="font-display text-4xl font-semibold text-brand-dark sm:text-5xl">
+        Page not found
+      </h1>
+      <p class="mt-4 text-base text-ink-muted sm:text-lg">
+        We couldn&rsquo;t find that page. Head back home or browse our race photos.
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-dark px-6 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-brand"
+        >
+          Back to home
+        </a>
+        <a
+          href="/gallery/"
+          class="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-dark/30 bg-surface-card px-6 py-3 text-base font-semibold text-brand-dark transition-colors duration-200 hover:border-brand hover:text-brand"
+        >
+          See photos
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
