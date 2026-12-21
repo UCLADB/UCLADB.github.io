@@ -88,19 +88,19 @@ function formatMonth(ym: string): string {
               />
               <div
                 aria-hidden="true"
-                class="absolute inset-0 bg-gradient-to-t from-brand-deeper/85 via-brand-deeper/20 to-transparent transition-opacity duration-300 group-hover:opacity-95"
+                class="absolute inset-0 bg-gradient-to-t from-brand-deeper/90 via-brand-deeper/30 to-transparent transition-opacity duration-300 group-hover:opacity-95"
               />
               <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white">
                 <div>
                   <h2 class="font-display text-xl font-semibold text-white transition-colors group-hover:text-accent">
                     {album.title}
                   </h2>
-                  <p class="mt-0.5 text-xs font-medium text-white/85">
+                  <p class="mt-0.5 text-xs font-medium text-white/90">
                     {formatMonth(album.date)}
                     {album.location ? ` · ${album.location}` : ''}
                   </p>
                 </div>
-                <span class="shrink-0 text-xs font-medium text-white/85">
+                <span class="shrink-0 text-xs font-medium text-white/90">
                   {photos.length} photos
                 </span>
               </div>
