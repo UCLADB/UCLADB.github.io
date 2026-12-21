@@ -1,0 +1,36 @@
+# Set status to "open" during Fall tryouts, or "closed" during the off-season.
+status: closed
+heroImage: heroes/recruitment-hero.jpg
+heroEyebrow: Want to be part of UCLA Dragon Boat?
+cycleLabel: Fall 2026 Tryouts
+nextCycleLabel: Fall 2027
+closedMessage: >-
+  Fall tryouts have wrapped up for this year! We recruit once a year each Fall
+  Quarter—follow @ucladb on Instagram or email us to stay in the loop for Fall
+  2027.
+
+# Paste the current Google Interest Form URL when recruitment opens (or clear to hide button)
+interestFormUrl: https://docs.google.com/forms/d/e/1FAIpQLSf0bTY_xUvZfFegoqoqhESozoEhf5gjYXRPBmghTIub3WpN9w/viewform?usp=dialog
+interestFormLabel: Interest Form
+
+scheduleHeading: Tryout Schedule
+scheduleImage: recruitment/schedule-2627.jpg
+scheduleImageAlt: UCLA Dragon Boat Fall tryout schedule and dates
+
+paragraphs:
+  - >-
+    All UCLA students are welcome to try out regardless of fitness level or
+    experience! We will teach you the skills and techniques required to paddle
+    and help you become the best paddler you can be!
+  - >-
+    Once on the team, you will be expected to attend land practices and gym
+    sessions throughout the week in addition to boat practices on the weekends
+    at Mother's Beach. We also have socials and team bonding activities
+    throughout the year!
+  - >-
+    We hope to see you at tryouts and look forward to you joining our UCLADB
+    family!
+
+videoHeading: Check out this video to learn more about dragon boat and our team!
+videoId: IJqwG7RdIak
+videoTitle: Introduction to UCLA Dragon Boat

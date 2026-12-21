@@ -1,0 +1,7 @@
+# Optional past members & alumni roster shown on the Team page.
+# Leave `members: []` to hide this section until records are populated.
+heading: Alumni & Past Members
+intro: >-
+  Celebrating the Bruins who have paddled, coached, and led UCLA Dragon Boat
+  over the years.
+members: []

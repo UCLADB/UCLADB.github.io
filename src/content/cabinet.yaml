@@ -1,0 +1,38 @@
+term: 2026-2027
+heading: 2026-2027 Cabinet
+teamPhoto: cabinet/team-photo.jpg
+teamPhotoCaption: UCLA Dragon Boat at 2024 College Cup
+teamPhotoAlt: UCLA Dragon Boat full team group photo at 2024 College Cup
+
+# Flat ordered list — drag/reorder entries here or in Pages CMS to control display order.
+members:
+  - name: Ryan Chick
+    role: President
+    photo: cabinet/ryan.jpg
+  - name: Megan Nguyen
+    role: Vice President
+    photo: cabinet/megan.jpg
+  - name: Raydon Nguyen
+    role: Blue Boat Coach
+    photo: cabinet/raydon.jpg
+  - name: Jonathan Iglesias
+    role: Gold Boat Coach
+    photo: cabinet/jonathan.jpg
+  - name: Daniel Harris
+    role: Land Coach
+    photo: cabinet/daniel.jpg
+  - name: Amelia Seibel
+    role: Land Coach
+    photo: cabinet/amelia.jpg
+  - name: Charlize Chang
+    role: Social Chair
+    photo: cabinet/charlize.jpg
+  - name: Sarah Pan
+    role: Director of Internal Affairs
+    photo: cabinet/sarah.jpg
+  - name: Victoria Setiawan
+    role: Director of External Affairs
+    photo: cabinet/victoria.jpg
+  - name: Amanda Loi
+    role: Treasurer
+    photo: cabinet/amanda.jpg

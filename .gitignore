@@ -18,3 +18,5 @@ test-results/
 # OS / editor
 .DS_Store
 Thumbs.db
+.agents/
+skills-lock.json

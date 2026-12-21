@@ -1,0 +1,3 @@
+# Optional site-wide announcements banner shown on the Home page.
+# Leave `items: []` to hide the announcements section completely.
+items: []

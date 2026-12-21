@@ -1,0 +1,414 @@
+# Pages CMS configuration (https://pagescms.org)
+# Future cabinet members sign in at https://app.pagescms.org with GitHub
+# to edit site copy, cabinet rosters, recruitment status, sponsors, and photos
+# without touching any code. Every save commits to GitHub and runs CI checks.
+
+media:
+  - name: assets
+    label: Site Media (src/assets)
+    input: src/assets
+    output: ""
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+
+content:
+  - name: recruitment
+    label: Recruitment
+    type: file
+    path: src/content/recruitment.yaml
+    fields:
+      - name: status
+        label: Recruitment Status
+        type: select
+        options:
+          values:
+            - open
+            - closed
+      - name: heroImage
+        label: Hero Image
+        type: image
+        options:
+          media: assets
+          path: heroes
+      - name: heroEyebrow
+        label: Hero Eyebrow
+        type: string
+      - name: cycleLabel
+        label: Current Cycle Heading (when open)
+        type: string
+      - name: nextCycleLabel
+        label: Next Cycle Label (when closed, e.g. Fall 2027)
+        type: string
+      - name: closedMessage
+        label: Off-Season Message (when closed)
+        type: text
+      - name: interestFormUrl
+        label: Google Interest Form URL (optional)
+        type: string
+      - name: interestFormLabel
+        label: Button Label
+        type: string
+      - name: scheduleHeading
+        label: Schedule Section Heading
+        type: string
+      - name: scheduleImage
+        label: Tryout Schedule Image (optional)
+        type: image
+        options:
+          media: assets
+          path: recruitment
+      - name: scheduleImageAlt
+        label: Tryout Schedule Alt Text
+        type: string
+      - name: paragraphs
+        label: Body Paragraphs
+        type: text
+        list: true
+      - name: videoHeading
+        label: Video Section Heading (optional)
+        type: string
+      - name: videoId
+        label: YouTube Video ID (optional)
+        type: string
+      - name: videoTitle
+        label: Video Title (accessibility)
+        type: string
+
+  - name: cabinet
+    label: Current Cabinet
+    type: file
+    path: src/content/cabinet.yaml
+    fields:
+      - name: term
+        label: Academic Year / Term (e.g. 2026-2027)
+        type: string
+      - name: heading
+        label: Section Heading
+        type: string
+      - name: teamPhoto
+        label: Team Photo (optional)
+        type: image
+        options:
+          media: assets
+          path: cabinet
+      - name: teamPhotoCaption
+        label: Team Photo Caption
+        type: string
+      - name: teamPhotoAlt
+        label: Team Photo Alt Text
+        type: string
+      - name: members
+        label: Cabinet Members (drag to reorder)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Role / Position
+            type: string
+          - name: photo
+            label: Headshot
+            type: image
+            options:
+              media: assets
+              path: cabinet
+          - name: major
+            label: Major (optional)
+            type: string
+          - name: year
+            label: Class Year (optional)
+            type: string
+
+  - name: gallery
+    label: Gallery Albums
+    type: file
+    path: src/content/gallery.yaml
+    fields:
+      - name: heroImage
+        label: Header Photo (optional)
+        type: image
+        options:
+          media: assets
+          path: heroes
+      - name: heading
+        label: Page Heading
+        type: string
+      - name: intro
+        label: Page Intro
+        type: text
+      - name: albums
+        label: Race Albums (upload photos to src/assets/gallery/<slug>/)
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Folder Slug (lowercase letters/numbers/hyphens, e.g. 26cc)
+            type: string
+          - name: title
+            label: Album Title
+            type: string
+          - name: date
+            label: Race Month (YYYY-MM)
+            type: string
+          - name: location
+            label: Location (optional)
+            type: string
+          - name: cover
+            label: Cover Filename inside folder (optional, defaults to cover.jpg or first photo)
+            type: string
+
+  - name: sponsors
+    label: Sponsors
+    type: file
+    path: src/content/sponsors.yaml
+    fields:
+      - name: sponsors
+        label: Individual Sponsors
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Company / Sponsor Name
+            type: string
+          - name: logo
+            label: Sponsor Logo
+            type: image
+            options:
+              media: assets
+              path: sponsors
+          - name: url
+            label: Website URL (optional)
+            type: string
+          - name: tier
+            label: Tier (optional, e.g. Gold, Blue)
+            type: string
+      - name: legacyBannerImage
+        label: Fallback Sponsors Collage Image (shown only if Individual Sponsors is empty)
+        type: image
+        options:
+          media: assets
+          path: sponsors
+      - name: legacyBannerAlt
+        label: Fallback Image Alt Text
+        type: string
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/content/faq.yaml
+    fields:
+      - name: heroImage
+        label: Hero Image
+        type: image
+        options:
+          media: assets
+          path: heroes
+      - name: heading
+        label: Page Heading
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: items
+        label: Questions & Answers
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: answer
+            label: Answer
+            type: text
+
+  - name: announcements
+    label: Announcements Banner
+    type: file
+    path: src/content/announcements.yaml
+    fields:
+      - name: items
+        label: Announcements (leave empty to hide banner)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: body
+            label: Body
+            type: text
+          - name: date
+            label: Date (YYYY-MM-DD, optional)
+            type: string
+          - name: linkLabel
+            label: Link Label (optional)
+            type: string
+          - name: linkUrl
+            label: Link URL (optional)
+            type: string
+
+  - name: history
+    label: Team History & Timeline
+    type: file
+    path: src/content/history.yaml
+    fields:
+      - name: heading
+        label: Section Heading
+        type: string
+      - name: intro
+        label: Founding Story / Intro
+        type: text
+      - name: milestones
+        label: Timeline Milestones
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year / Era
+            type: string
+          - name: title
+            label: Milestone Title
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: highlight
+            label: Tag / Badge (optional)
+            type: string
+
+  - name: results
+    label: Race Results
+    type: file
+    path: src/content/results.yaml
+    fields:
+      - name: heading
+        label: Section Heading
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: seasons
+        label: Seasons (leave empty to hide section)
+        type: object
+        list: true
+        fields:
+          - name: season
+            label: Season (e.g. 2026-2027)
+            type: string
+          - name: events
+            label: Regatta Results
+            type: object
+            list: true
+            fields:
+              - name: event
+                label: Event Name
+                type: string
+              - name: date
+                label: Date
+                type: string
+              - name: location
+                label: Location
+                type: string
+              - name: crew
+                label: Crew (e.g. Blue, Gold)
+                type: string
+              - name: placement
+                label: Placement / Medal
+                type: string
+              - name: notes
+                label: Notes (optional)
+                type: string
+
+  - name: alumni
+    label: Alumni & Past Members
+    type: file
+    path: src/content/alumni.yaml
+    fields:
+      - name: heading
+        label: Section Heading
+        type: string
+      - name: intro
+        label: Intro
+        type: text
+      - name: members
+        label: Alumni Records (leave empty to hide section)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: gradYear
+            label: Graduation Year (optional)
+            type: number
+          - name: majors
+            label: Major(s)
+            type: string
+            list: true
+          - name: minors
+            label: Minor(s)
+            type: string
+            list: true
+          - name: cabinetRoles
+            label: Cabinet Position(s) Held
+            type: string
+            list: true
+          - name: postGradTeams
+            label: Post-Grad / National Teams (e.g. Team USA U24, Southbreeze, LARD)
+            type: string
+            list: true
+
+  - name: site
+    label: Site Settings & Copy
+    type: file
+    path: src/content/site.yaml
+    fields:
+      - name: name
+        label: Site Name
+        type: string
+      - name: shortName
+        label: Short Name
+        type: string
+      - name: tagline
+        label: Hero Tagline
+        type: string
+      - name: description
+        label: Meta Description
+        type: text
+      - name: foundedYear
+        label: Founded Year
+        type: number
+      - name: founderName
+        label: Founder Name
+        type: string
+      - name: contactEmails
+        label: Contact Emails
+        type: string
+        list: true
+      - name: socials
+        label: Social Links
+        type: object
+        list: true
+        fields:
+          - name: platform
+            label: Platform
+            type: select
+            options:
+              values:
+                - instagram
+                - facebook
+                - twitter
+                - linkedin
+                - youtube
+          - name: label
+            label: Display Label
+            type: string
+          - name: url
+            label: URL
+            type: string
