@@ -24,18 +24,22 @@ for (const route of CORE_ROUTES) {
     const response = await page.goto(route, { waitUntil: 'networkidle' });
     expect(response?.status(), `${route} should return HTTP 200`).toBe(200);
 
-    // Every visible image must decode cleanly (scroll to trigger lazy images)
+    // Scroll through the page incrementally so all lazy images and [data-reveal] sections trigger
     await page.evaluate(async () => {
+      const step = Math.max(200, Math.floor(window.innerHeight * 0.75));
+      for (let y = 0; y <= document.body.scrollHeight; y += step) {
+        window.scrollTo(0, y);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
       window.scrollTo(0, document.body.scrollHeight);
-      await new Promise((r) => setTimeout(r, 150));
-      window.scrollTo(0, 0);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
 
     const brokenImages = await page.evaluate(async () => {
       const imgs = Array.from(document.querySelectorAll('img'));
       const broken: string[] = [];
       for (const img of imgs) {
-        img.scrollIntoView({ behavior: "instant" });
+        img.scrollIntoView({ behavior: 'instant' });
         if (!img.complete) {
           await new Promise((resolve) => {
             img.addEventListener('load', resolve, { once: true });
@@ -54,6 +58,23 @@ for (const route of CORE_ROUTES) {
 
     expect(brokenImages, `Broken images on ${route}`).toEqual([]);
     expect(errors, `Runtime/console errors on ${route}`).toEqual([]);
+
+    // Ensure every [data-reveal] section has revealed and all entrance/reveal animations have settled
+    // before running axe-core so contrast is audited at full opacity rather than mid-transition.
+    await page.evaluate(async () => {
+      for (const el of document.querySelectorAll<HTMLElement>('[data-reveal="pending"]')) {
+        el.scrollIntoView({ behavior: 'instant', block: 'center' });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
+      window.scrollTo(0, 0);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const finiteAnimations = document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+      await Promise.all(finiteAnimations.map((a) => a.finished.catch(() => {})));
+    });
+
+    await expect(page.locator('[data-reveal="pending"]')).toHaveCount(0);
 
     // Run axe-core WCAG 2.1 A/AA audit
     const a11yResults = await new AxeBuilder({ page })

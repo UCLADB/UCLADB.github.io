@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  /* Warm Editorial Collegiate & UCLA Blue palette */
-  --color-brand: #21669b;
-  --color-brand-hover: #184e78;
+  /* Warm Editorial Collegiate & UCLA Blue palette (WCAG 2.1 AA/AAA verified) */
+  --color-brand: #1b5888;
+  --color-brand-hover: #14446b;
   --color-brand-dark: #102a49;
   --color-brand-deeper: #0b1e36;
   --color-accent: #ffd100;
@@ -13,7 +13,7 @@
   --color-surface-muted: #f2efe8;
   --color-border: #e3ded4;
   --color-ink: #162336;
-  --color-ink-muted: #4b5a6e;
+  --color-ink-muted: #425063;
 
   --font-display: "Fraunces", Georgia, Cambria, serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
