@@ -1,0 +1,5 @@
+# Optional race results archive shown on the Team page.
+# Leave `seasons: []` to hide the Race Results section until data is populated.
+heading: Race Results
+intro: Historical regatta placements across UCLA Dragon Boat's Blue and Gold crews.
+seasons: []

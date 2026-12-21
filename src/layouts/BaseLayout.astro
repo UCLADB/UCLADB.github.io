@@ -1,0 +1,82 @@
+---
+import '@/styles/fonts.css';
+import '@/styles/global.css';
+
+import fraunces600 from '@fontsource/fraunces/files/fraunces-latin-600-normal.woff2?url';
+import fraunces700 from '@fontsource/fraunces/files/fraunces-latin-700-normal.woff2?url';
+import jakarta400 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url';
+import jakarta600 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2?url';
+
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import { getSiteContent } from '@/lib/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const site = getSiteContent();
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://ucladb.github.io');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="font" type="font/woff2" href={fraunces600} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={fraunces700} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jakarta400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jakarta600} crossorigin />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl.toString()} />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl.toString()} />
+  </head>
+  <body class="flex min-h-dvh flex-col bg-surface text-ink antialiased">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <Navbar currentPath={Astro.url.pathname} />
+    <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Progressive scroll-reveal for below-the-fold sections (instant for reduced motion)
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+      if (!prefersReduced && 'IntersectionObserver' in window && targets.length > 0) {
+        const viewportH = window.innerHeight;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -40px 0px', threshold: 0.05 },
+        );
+
+        for (const el of targets) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < viewportH * 0.92) {
+            el.setAttribute('data-reveal', 'visible');
+          } else {
+            el.setAttribute('data-reveal', 'pending');
+            observer.observe(el);
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

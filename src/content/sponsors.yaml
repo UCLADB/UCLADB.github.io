@@ -1,0 +1,6 @@
+# Add individual structured sponsors below (each with name, logo in src/assets/sponsors/, and optional url).
+# When `sponsors` is non-empty, the Support page renders a responsive sponsor logo grid.
+# While `sponsors` is empty, `legacyBannerImage` is shown as a fallback.
+sponsors: []
+legacyBannerImage: sponsors/sponsors-legacy.png
+legacyBannerAlt: UCLA Dragon Boat sponsors collage

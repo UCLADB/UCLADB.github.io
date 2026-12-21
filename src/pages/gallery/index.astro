@@ -1,0 +1,113 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGalleryContent } from '@/lib/content';
+import { getAssetImage, resolveGalleryAlbum } from '@/lib/media';
+
+const gallery = getGalleryContent();
+const heroImage = gallery.heroImage ? getAssetImage(gallery.heroImage) : undefined;
+const resolvedAlbums = gallery.albums.map((album) => resolveGalleryAlbum(album));
+
+function formatMonth(ym: string): string {
+  const [year, month] = ym.split('-');
+  const monthNames = [
+    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  ];
+  const m = Number(month);
+  if (!year || Number.isNaN(m) || m < 1 || m > 12) return ym;
+  return `${monthNames[m - 1]} ${year}`;
+}
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Photo albums from UCLA Dragon Boat regattas including College Cup, Tempe, Long Beach, and Vancouver."
+>
+  {heroImage ? (
+    <section class="on-dark relative isolate overflow-hidden bg-brand-deeper text-white">
+      <Image
+        src={heroImage}
+        alt=""
+        width={1920}
+        format="webp"
+        quality={82}
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 -z-20 size-full object-cover object-[center_76%]"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-deeper/55 via-brand-dark/48 to-brand-deeper/78"
+      />
+
+      <div class="hero-enter mx-auto max-w-3xl px-4 py-22 text-center sm:px-6 sm:py-24 lg:px-8">
+        <h1 class="font-display text-4xl font-semibold text-white sm:text-5xl">
+          {gallery.heading}
+        </h1>
+        {gallery.intro && (
+          <p class="mx-auto mt-3 max-w-xl text-base text-white/90 sm:text-lg">
+            {gallery.intro}
+          </p>
+        )}
+      </div>
+    </section>
+  ) : (
+    <section class="pt-14 pb-8 sm:pt-18 sm:pb-10">
+      <div class="hero-enter mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+        <h1 class="font-display text-4xl font-semibold text-brand-dark sm:text-5xl">
+          {gallery.heading}
+        </h1>
+        {gallery.intro && (
+          <p class="mx-auto mt-3 max-w-xl text-base text-ink-muted sm:text-lg">
+            {gallery.intro}
+          </p>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="py-14 sm:py-20" data-reveal>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {resolvedAlbums.map(({ album, cover, coverAlt, photos }, idx) => (
+          <li>
+            <a
+              href={`/gallery/${album.slug}/`}
+              class="group relative block aspect-[16/10] overflow-hidden rounded-2xl bg-brand-deeper shadow-sm"
+            >
+              <Image
+                src={cover}
+                alt={coverAlt}
+                width={720}
+                format="webp"
+                quality={82}
+                loading={idx < 3 ? 'eager' : 'lazy'}
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-104"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-brand-deeper/85 via-brand-deeper/20 to-transparent transition-opacity duration-300 group-hover:opacity-95"
+              />
+              <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white">
+                <div>
+                  <h2 class="font-display text-xl font-semibold text-white transition-colors group-hover:text-accent">
+                    {album.title}
+                  </h2>
+                  <p class="mt-0.5 text-xs font-medium text-white/85">
+                    {formatMonth(album.date)}
+                    {album.location ? ` · ${album.location}` : ''}
+                  </p>
+                </div>
+                <span class="shrink-0 text-xs font-medium text-white/85">
+                  {photos.length} photos
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

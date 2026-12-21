@@ -1,0 +1,84 @@
+heroImage: heroes/home-hero.jpg
+heading: Gallery
+intro: Regattas, practices, and team memories across the years.
+
+# To add a new album:
+# 1. Upload photos to `src/assets/gallery/<slug>/` (optionally name your cover `cover.jpg`)
+# 2. Add a new entry below with slug, title, and date (YYYY-MM).
+# Astro automatically discovers and optimizes every photo in the folder!
+albums:
+  - slug: 25blb
+    title: Big Long Beach 2025
+    date: "2025-07"
+    location: Long Beach, CA
+    cover: cover.jpg
+  - slug: 25bblb
+    title: Baby Long Beach 2025
+    date: "2025-04"
+    location: Long Beach, CA
+    cover: cover.jpg
+  - slug: 25tempe
+    title: Tempe 2025
+    date: "2025-03"
+    location: Tempe, AZ
+    cover: cover.jpg
+  - slug: 24cc
+    title: College Cup 2024
+    date: "2024-11"
+    location: San Francisco, CA
+    cover: cover.jpg
+  - slug: 22biglb
+    title: Big Long Beach 2022
+    date: "2022-07"
+    location: Long Beach, CA
+    cover: 22blb1.jpg
+  - slug: 22vancouver
+    title: Vancouver 2022
+    date: "2022-06"
+    location: Vancouver, BC
+    cover: 22vanc1.jpg
+  - slug: 22bblb
+    title: Baby Long Beach 2022
+    date: "2022-04"
+    location: Long Beach, CA
+    cover: 22bb1.jpg
+  - slug: 22tempe
+    title: Tempe 2022
+    date: "2022-03"
+    location: Tempe, AZ
+    cover: teamtempe22.jpg
+  - slug: 19cc
+    title: College Cup 2019
+    date: "2019-11"
+    location: San Francisco, CA
+    cover: 19cc6.jpeg
+  - slug: 19oak
+    title: Oakland 2019
+    date: "2019-09"
+    location: Oakland, CA
+    cover: 19oak14.jpeg
+  - slug: 19lac
+    title: LA County 2019
+    date: "2019-08"
+    location: Los Angeles, CA
+    cover: 19lac9.jpeg
+  - slug: 19biglb
+    title: Big Long Beach 2019
+    date: "2019-07"
+    location: Long Beach, CA
+    cover: 19bigb12.jpeg
+  - slug: 19bblb
+    title: Baby Long Beach 2019
+    date: "2019-04"
+    location: Long Beach, CA
+    cover: 19bblb11.jpeg
+  - slug: 19tempe
+    title: Tempe 2019
+    date: "2019-03"
+    location: Tempe, AZ
+    cover: 19tempe10.jpeg
+  - slug: 18cc
+    title: College Cup 2018
+    date: "2018-11"
+    location: San Francisco, CA
+    cover: 18cc.jpeg

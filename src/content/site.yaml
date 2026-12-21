@@ -1,0 +1,70 @@
+name: UCLA Dragon Boat
+shortName: UCLADB
+tagline: WE ARE 50 STRONG
+description: >-
+  UCLA Dragon Boat is a student-run competitive club sports team founded in 2004,
+  fielding Blue and Gold race crews across collegiate and regional dragon boat
+  festivals.
+foundedYear: 2004
+founderName: Derrick Chan
+
+brand:
+  navLogo: brand/logo.png
+  uclaLogo: brand/uclalogo.png
+  wordmark: brand/dboat.png
+
+home:
+  heroImage: heroes/home-hero.jpg
+  heroImageAlt: UCLA Dragon Boat crew racing on the water
+  heroVideo: /videos/collegequali.mp4
+  joinHeading: Join UCLA Dragon Boat
+  joinVideoId: t2BxmuWC3-8
+  joinVideoTitle: UCLA Dragon Boat recruitment highlight video
+  aboutHeading: About Us
+  aboutImage: heroes/about-dock.jpg
+  aboutImageAlt: UCLA Dragon Boat team gathered on the dock at Tempe 2025
+  aboutParagraphs:
+    - >-
+      UCLA Dragon Boat is a student-run competitive club sports team. Our team
+      and its members embody the spirit of competition and excellence. With 50+
+      paddlers, we field two race crews: Blue and Gold.
+    - >-
+      Founded in 2004 by Derrick Chan, the team has spent over {years} years
+      building a strong culture of grit, teamwork, and enthusiasm for the sport.
+      Through hard work and dedication, our team helps members grow not only as
+      paddlers, but also as students, athletes, and leaders. Above all else,
+      UCLA Dragon Boat strives to be competitive, passionate, and exciting.
+
+support:
+  heroImage: heroes/support-hero.jpg
+  heading: Support Us
+  introHeading: Thank you so much for your interest in supporting UCLA Dragon Boat!
+  body: >-
+    As a student-run sports team, we rely on community support to continue
+    competing at the highest level. Donations help fund race registration, boat
+    equipment, practice transportation, and collegiate travel.
+  closingNote: Thank you so much!
+  # Clear donationUrl (set to "") if you ever need to temporarily hide the Donate button
+  donationUrl: https://giving.ucla.edu/campaign/donate.aspx?Fund=61734O&Code=M-8205&AutoFN=Y
+  donationButtonLabel: Donate
+  sponsorshipNote: >-
+    Interested in sponsoring UCLA Dragon Boat? Reach out to our cabinet anytime
+    by email.
+  sponsorsHeading: Thank you to our wonderful sponsors!
+
+contactEmails:
+  - dragonboat@ucla.edu
+
+socials:
+  - platform: instagram
+    label: Instagram
+    url: https://www.instagram.com/ucladb/
+  - platform: facebook
+    label: Facebook
+    url: https://www.facebook.com/ucladboat/
+  - platform: twitter
+    label: Twitter / X
+    url: https://twitter.com/ucladboat?lang=en
+  - platform: linkedin
+    label: LinkedIn
+    url: https://www.linkedin.com/company/ucla-dragon-boat

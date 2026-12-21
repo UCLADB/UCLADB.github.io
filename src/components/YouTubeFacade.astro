@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  videoId: string;
+  title: string;
+  posterImage?: ImageMetadata;
+}
+
+const { videoId, title, posterImage } = Astro.props;
+const safeId = videoId.replace(/[^a-zA-Z0-9_-]/g, '');
+const embedUrl = `https://www.youtube.com/embed/${safeId}?autoplay=1&rel=0`;
+const watchUrl = `https://www.youtube.com/watch?v=${safeId}`;
+---
+
+<div class="space-y-2">
+  <div
+    class="yt-facade relative aspect-video w-full overflow-hidden rounded-2xl bg-brand-deeper shadow-md"
+    data-embed-url={embedUrl}
+    data-video-title={title}
+  >
+    {posterImage && (
+      <Image
+        src={posterImage}
+        alt=""
+        width={960}
+        format="webp"
+        quality={78}
+        loading="lazy"
+        class="pointer-events-none absolute inset-0 size-full object-cover opacity-55 transition-transform duration-500"
+      />
+    )}
+    <button
+      type="button"
+      class="yt-play-btn group relative flex size-full cursor-pointer flex-col items-center justify-center gap-3 bg-gradient-to-t from-brand-deeper/75 via-brand-dark/35 to-brand-deeper/40 p-6 text-center text-white transition-colors duration-300 hover:bg-brand-deeper/30"
+      aria-label={`Play video: ${title}`}
+    >
+      <span class="flex size-16 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg transition-transform duration-300 group-hover:scale-110">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="ml-1 size-7">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </span>
+      <span class="max-w-md font-display text-xl font-semibold text-white drop-shadow-xs sm:text-2xl">
+        {title}
+      </span>
+    </button>
+    <noscript>
+      <div class="relative flex size-full items-center justify-center p-4 text-center text-white">
+        <a href={watchUrl} class="underline">Watch {title} on YouTube</a>
+      </div>
+    </noscript>
+  </div>
+
+  <div class="flex justify-end">
+    <a
+      href={watchUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-xs font-medium text-current opacity-75 underline-offset-4 transition-opacity hover:underline hover:opacity-100"
+    >
+      Watch directly on YouTube &nearr;
+    </a>
+  </div>
+</div>
+
+<script>
+  for (const container of document.querySelectorAll<HTMLElement>('.yt-facade')) {
+    const btn = container.querySelector<HTMLButtonElement>('.yt-play-btn');
+    if (!btn) continue;
+    btn.addEventListener('click', () => {
+      const src = container.dataset.embedUrl;
+      const title = container.dataset.videoTitle ?? 'YouTube video';
+      if (!src) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = title;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.className = 'size-full border-0';
+      container.replaceChildren(iframe);
+    });
+  }
+</script>

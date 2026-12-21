@@ -1,0 +1,54 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import { getGalleryContent } from '@/lib/content';
+import { resolveGalleryAlbum } from '@/lib/media';
+import type { GalleryAlbum } from '@/lib/schemas';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const gallery = getGalleryContent();
+  return gallery.albums.map((album) => ({
+    params: { slug: album.slug },
+    props: { album },
+  }));
+};
+
+interface Props {
+  album: GalleryAlbum;
+}
+
+const { album } = Astro.props;
+const resolved = resolveGalleryAlbum(album);
+---
+
+<BaseLayout
+  title={`${album.title} | Gallery`}
+  description={`Photo gallery from UCLA Dragon Boat at ${album.title}.`}
+>
+  <section class="pt-10 pb-6 sm:pt-14 sm:pb-8">
+    <div class="hero-enter mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="mb-2">
+        <a
+          href="/gallery/"
+          class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand underline-offset-4 hover:text-brand-dark hover:underline"
+        >
+          &larr; All albums
+        </a>
+      </nav>
+      <h1 class="font-display text-4xl font-semibold text-brand-dark sm:text-5xl">
+        {album.title}
+      </h1>
+      <p class="mt-1.5 text-sm text-ink-muted sm:text-base">
+        {resolved.photos.length} photos
+        {album.location ? ` · ${album.location}` : ''}
+      </p>
+    </div>
+  </section>
+
+  <section class="pb-16 sm:pb-22" data-reveal>
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <GalleryLightbox albumTitle={album.title} photos={resolved.photos} />
+    </div>
+  </section>
+</BaseLayout>

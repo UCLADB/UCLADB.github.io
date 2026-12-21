@@ -1,0 +1,185 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ResolvedAlbumPhoto } from '@/lib/media';
+
+interface Props {
+  albumTitle: string;
+  photos: ResolvedAlbumPhoto[];
+}
+
+const { albumTitle, photos } = Astro.props;
+
+const lightboxItems = await Promise.all(
+  photos.map(async (photo) => {
+    const full = await getImage({
+      src: photo.image,
+      width: 1600,
+      format: 'webp',
+      quality: 84,
+    });
+    return {
+      src: full.src,
+      alt: photo.alt,
+      caption: photo.caption ?? '',
+    };
+  }),
+);
+---
+
+<div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" data-lightbox-grid>
+  {photos.map((photo, index) => (
+    <figure class="group overflow-hidden rounded-lg bg-brand-deeper/5">
+      <button
+        type="button"
+        data-lightbox-index={index}
+        aria-label={`View full photo ${index + 1} of ${photos.length}: ${photo.alt}`}
+        class="block aspect-[4/3] w-full cursor-zoom-in overflow-hidden"
+      >
+        <Image
+          src={photo.image}
+          alt={photo.alt}
+          width={720}
+          format="webp"
+          quality={80}
+          loading={index < 3 ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : undefined}
+          class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+        />
+      </button>
+      {photo.caption && (
+        <figcaption class="px-1 pt-2 text-sm text-ink-muted">
+          {photo.caption}
+        </figcaption>
+      )}
+    </figure>
+  ))}
+</div>
+
+<dialog
+  id="gallery-lightbox"
+  closedby="any"
+  aria-labelledby="lightbox-title"
+  data-photos={JSON.stringify(lightboxItems)}
+  class="lightbox-dialog on-dark m-auto max-h-[92dvh] w-[min(94dvw,72rem)] flex-col overflow-hidden rounded-2xl border border-white/15 bg-brand-deeper p-0 text-white shadow-2xl open:flex"
+>
+  <div class="flex items-center justify-between gap-4 border-b border-white/12 px-4 py-3 sm:px-6">
+    <div class="min-w-0">
+      <h2 id="lightbox-title" class="truncate font-display text-xl font-semibold text-white">
+        {albumTitle}
+      </h2>
+      <p id="lightbox-counter" class="text-xs text-white/75" aria-live="polite"></p>
+    </div>
+    <button
+      id="lightbox-close"
+      type="button"
+      autofocus
+      aria-label="Close photo viewer"
+      class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+    >
+      Close &times;
+    </button>
+  </div>
+
+  <div class="relative flex min-h-0 flex-1 items-center justify-center bg-black/55 p-3 sm:p-6">
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-h-[68dvh] max-w-full rounded-lg object-contain transition-opacity duration-200"
+    />
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 px-4 py-3 sm:px-6">
+    <p id="lightbox-caption" class="min-w-0 flex-1 text-sm text-white/85"></p>
+    <div class="flex items-center gap-2">
+      <button
+        id="lightbox-prev"
+        type="button"
+        aria-label="Previous photo"
+        class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+      >
+        &larr; Prev
+      </button>
+      <button
+        id="lightbox-next"
+        type="button"
+        aria-label="Next photo"
+        class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-semibold text-accent-ink transition-colors hover:brightness-95"
+      >
+        Next &rarr;
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  interface LightboxItem {
+    src: string;
+    alt: string;
+    caption: string;
+  }
+
+  const dialog = document.getElementById('gallery-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const counterEl = document.getElementById('lightbox-counter');
+  const captionEl = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+
+  if (dialog && imgEl && counterEl && captionEl && closeBtn && prevBtn && nextBtn) {
+    const photos: LightboxItem[] = JSON.parse(dialog.dataset.photos ?? '[]');
+    let currentIndex = 0;
+
+    const renderPhoto = (index: number) => {
+      if (photos.length === 0) return;
+      currentIndex = (index + photos.length) % photos.length;
+      const item = photos[currentIndex];
+      if (!item) return;
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+      counterEl.textContent = `${currentIndex + 1} / ${photos.length}`;
+      captionEl.textContent = item.caption || item.alt;
+    };
+
+    for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]')) {
+      trigger.addEventListener('click', () => {
+        const idx = Number(trigger.dataset.lightboxIndex ?? 0);
+        renderPhoto(idx);
+        dialog.showModal();
+      });
+    }
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    prevBtn.addEventListener('click', () => renderPhoto(currentIndex - 1));
+    nextBtn.addEventListener('click', () => renderPhoto(currentIndex + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!dialog.open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        dialog.close();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        renderPhoto(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        renderPhoto(currentIndex + 1);
+      }
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) dialog.close();
+      });
+    }
+  }
+</script>
